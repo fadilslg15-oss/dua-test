@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sirojussu'adai Gedongan | Mobile Responsive</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+      /* ================================================================
+           PUSAT KENDALI (EDIT DI SINI)
+           ================================================================
+        */
+      :root {
+        --tema-utama: #064e3b;
+        --tema-aksen: #d4af37;
+        --bg-web: #fdfbf7;
+
+        /* HEADER & LOGO */
+        --tinggi-logo: 100px;
+        --lebar-logo: 100px;
+        --tinggi-logo-hp: 70px; /* Ukuran logo saat di HP */
+
+        /* MENU GRID */
+        --grid-lebar-minimal: 280px;
+        --grid-radius: 25px;
+        --grid-gap: 20px;
+
+        /* STRUKTUR ORGANISASI */
+        --lebar-box-pengurus: 500px;
+        --font-jabatan: 14px;
+        --font-nama: 12px;
+        --font-jabatan-hp: 12px; /* Ukuran teks jabatan di HP */
+
+        /* MODAL & KONTEN */
+        --lebar-modal: 900px;
+        --font-judul: 28px;
+        --font-judul-hp: 22px; /* Ukuran judul di HP */
+      }
+      /* ================================================================ */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: var(--bg-web);
+        color: #1e293b;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* HEADER RESPONSIVE */
+      header {
+        background: var(--tema-utama);
+        padding: 15px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 5px solid var(--tema-aksen);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+      }
+      .logo-pondok {
+        width: var(--lebar-logo);
+        height: var(--tinggi-logo);
+        background: #fff;
+        border-radius: 50%;
+        padding: 5px;
+        border: 3px solid var(--tema-aksen);
+        transition: 0.3s;
+      }
+      .logo-pondok img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: contain;
+      }
+      .brand h1 {
+        color: #fff;
+        font-family: "Marcellus", serif;
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      /* HERO */
+      .hero {
+        height: 25vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1541339907198-e08756ebafe3?w=1200");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* GRID MENU RESPONSIVE */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(var(--grid-lebar-minimal), 1fr)
+        );
+        gap: var(--grid-gap);
+        padding: 0 5% 50px;
+        margin-top: -30px;
+      }
+      .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: var(--grid-radius);
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .card i {
+        font-size: 45px;
+        color: var(--tema-aksen);
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        font-size: 16px;
+        color: var(--tema-utama);
+      }
+
+      /* MODAL RESPONSIVE */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(8px);
+        display: none;
+        z-index: 2000;
+        place-items: center;
+        padding: 15px;
+      }
+      .modal-box {
+        background: #fff;
+        width: 100%;
+        max-width: var(--lebar-modal);
+        border-radius: 20px;
+        padding: 30px 20px;
+        position: relative;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+      .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 35px;
+        color: var(--tema-utama);
+        cursor: pointer;
+      }
+
+      h2.sec-title {
+        font-family: "Marcellus", serif;
+        color: var(--tema-utama);
+        font-size: var(--font-judul);
+        margin: 25px 0 10px;
+        border-bottom: 3px solid var(--tema-aksen);
+        display: inline-block;
+      }
+      .list-box {
+        background: #f1f5f9;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        border-left: 5px solid var(--tema-utama);
+        font-size: 14px;
+      }
+
+      /* STRUKTUR RESPONSIVE */
+      .org-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .node {
+        background: var(--tema-utama);
+        color: #fff;
+        padding: 12px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: var(--lebar-box-pengurus);
+        text-align: center;
+        border: 2px solid var(--tema-aksen);
+      }
+      .node .jabatan {
+        display: block;
+        font-weight: 700;
+        font-size: var(--font-jabatan);
+      }
+      .node .nama {
+        display: block;
+        font-size: var(--font-nama);
+        color: var(--tema-aksen);
+      }
+      .divisi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .treasury-banner {
+        background: var(--tema-aksen);
+        color: var(--tema-utama);
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+        font-weight: 800;
+        margin: 20px 0;
+        border-radius: 30px;
+        font-size: 13px;
+      }
+
+      /* MEDIA HP (SMARTPHONE) */
+      @media (max-width: 600px) {
+        .logo-pondok {
+          width: var(--tinggi-logo-hp);
+          height: var(--tinggi-logo-hp);
+        }
+        .brand h1 {
+          font-size: 18px;
+        }
+        .menu-grid {
+          grid-template-columns: 1fr;
+          margin-top: -20px;
+        }
+        .hero h2 {
+          font-size: 24px;
+        }
+        .divisi-grid {
+          grid-template-columns: 1fr;
+        } /* Divisi jadi 1 kolom di HP agar tidak sempit */
+        h2.sec-title {
+          font-size: var(--font-judul-hp);
+        }
+        .node .jabatan {
+          font-size: var(--font-jabatan-hp);
+        }
+        .modal-box {
+          padding: 40px 15px 20px;
+        }
+      }
+
+      footer {
+        background: var(--tema-utama);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        font-size: 12px;
+        border-top: 5px solid var(--tema-aksen);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo-pondok"><img src="logo pondok.jpg" alt="Logo" /></div>
+        <h1>SIROJUSSU'ADAI</h1>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h2 style="font-family: 'Marcellus'">Portal Informasi Santri</h2>
+    </div>
+
+    <div class="menu-grid">
+      <div class="card" onclick="openNav('tentang')">
+        <i class="ph-fill ph-book-open"></i>
+        <h3>Tentang Kami</h3>
+      </div>
+      <div class="card" onclick="openNav('pengurus')">
+        <i class="ph-fill ph-users-four"></i>
+        <h3>Kepengurusan</h3>
+      </div>
+      <div class="card" onclick="openNav('program')">
+        <i class="ph-fill ph-strategy"></i>
+        <h3>Program Kerja</h3>
+      </div>
+      <div class="card" onclick="openNav('agenda')">
+        <i class="ph-fill ph-calendar-check"></i>
+        <h3>Agenda</h3>
+      </div>
+      <div class="card" onclick="openNav('berita')">
+        <i class="ph-fill ph-newspaper"></i>
+        <h3>Berita & Artikel</h3>
+      </div>
+      <div class="card" onclick="openNav('dokumentasi')">
+        <i class="ph-fill ph-images"></i>
+        <h3>Dokumentasi</h3>
+      </div>
+      <div class="card" onclick="openNav('download')">
+        <i class="ph-fill ph-file-arrow-down"></i>
+        <h3>Download</h3>
+      </div>
+      <div class="card" onclick="openNav('kontak')">
+        <i class="ph-fill ph-phone-call"></i>
+        <h3>Kontak</h3>
+      </div>
+    </div>
+
+    <div class="modal" id="portalModal">
+      <div class="modal-box">
+        <span class="close-btn" onclick="closeNav()">&times;</span>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script>
+      const database = {
+        tentang: `<h2 class="sec-title">Sejarah</h2><p>Berdiri untuk dakwah dan ilmu.</p><h2 class="sec-title">Visi Misi</h2><p>Mencetak santri unggul.</p>`,
+        pengurus: `
+            <h2 class="sec-title">Struktur Pengurus</h2>
+            <div class="org-stack">
+                <div class="node"><span class="jabatan">Pengasuh</span><span class="nama">K.H. Nama Pengasuh</span></div>
+                <div class="node"><span class="jabatan">Pembina</span><span class="nama">Nama Pembina</span></div>
+                <div class="node"><span class="jabatan">Ketua Pondok</span><span class="nama">Nama Ketua</span></div>
+                <div class="treasury-banner">SIROJUSSU'ADAI TREASURY SYSTEM</div>
+                <div class="divisi-grid">
+                    <div class="node"><span class="jabatan">Bendahara</span><span class="nama">Nama</span></div>
+                    <div class="node"><span class="jabatan">Informasi Media</span><span class="nama">Nama</span></div>
+                    <div class="node"><span class="jabatan">Divisi Pendidikan</span><span class="nama">Nama</span></div>
+                    <div class="node"><span class="jabatan">Divisi Keamanan</span><span class="nama">Nama</span></div>
+                </div>
+            </div>`,
+        program: `<h2 class="sec-title">Tahunan</h2><div class="list-box">Haflah</div><h2 class="sec-title">Bulanan</h2><div class="list-box">Bahtsul Masail</div>`,
+        agenda: `<h2 class="sec-title">Agenda</h2><div class="list-box">Ngaji Kitab</div>`,
+        berita: `<h2 class="sec-title">Berita</h2><div class="list-box">Pendaftaran Dibuka</div>`,
+        dokumentasi: `<h2 class="sec-title">Dokumentasi</h2><p>Media Foto & Video</p>`,
+        download: `<h2 class="sec-title">Download</h2><div class="list-box">Formulir.pdf</div>`,
+        kontak: `<h2 class="sec-title">Kontak</h2><div class="list-box">WA: 0812xxx</div>`,
+      };
+
+      function openNav(key) {
+        document.getElementById("modalContent").innerHTML = database[key];
+        document.getElementById("portalModal").style.display = "grid";
+        document.body.style.overflow = "hidden";
+      }
+      function closeNav() {
+        document.getElementById("portalModal").style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    </script>
+
+    <footer>
+      <p>&copy; 2026 Sirojussu'adai Gedongan. Responsif Version.</p>
+    </footer>
+  </body>
+</html>
